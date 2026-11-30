@@ -1,11 +1,13 @@
 
-import { Pencil } from "lucide-react";
+import Link from "next/link";
+import { Pencil, Trash2, Eye } from "lucide-react";
 import type { Device } from "@/types/device";
 
 interface DeviceTableProps {
   devices: Device[];
   getBranchName: (branchId: string) => string;
   onEdit: (device: Device) => void;
+  onDelete: (device: Device) => void;
 }
 
 const categoryLabels: Record<string, string> = {
@@ -31,6 +33,7 @@ export default function DeviceTable({
   devices,
   getBranchName,
   onEdit,
+  onDelete,
 }: DeviceTableProps) {
   return (
     <section className="overflow-hidden rounded-xl border border-gray-200 bg-white">
@@ -47,14 +50,30 @@ export default function DeviceTable({
         <table className="w-full min-w-[1000px] text-left text-sm">
           <thead className="bg-gray-50 text-xs uppercase text-gray-500">
             <tr>
-              <th className="px-5 py-4 font-semibold">Kode Inventaris</th>
-              <th className="px-5 py-4 font-semibold">Nama Perangkat</th>
-              <th className="px-5 py-4 font-semibold">Kategori</th>
-              <th className="px-5 py-4 font-semibold">Brand / Model</th>
-              <th className="px-5 py-4 font-semibold">Cabang</th>
-              <th className="px-5 py-4 font-semibold">Status</th>
-              <th className="px-5 py-4 font-semibold">Kondisi</th>
-              <th className="px-5 py-4 text-center font-semibold">Aksi</th>
+              <th className="px-5 py-4 font-semibold">
+                Kode Inventaris
+              </th>
+              <th className="px-5 py-4 font-semibold">
+                Nama Perangkat
+              </th>
+              <th className="px-5 py-4 font-semibold">
+                Kategori
+              </th>
+              <th className="px-5 py-4 font-semibold">
+                Brand / Model
+              </th>
+              <th className="px-5 py-4 font-semibold">
+                Cabang
+              </th>
+              <th className="px-5 py-4 font-semibold">
+                Status
+              </th>
+              <th className="px-5 py-4 font-semibold">
+                Kondisi
+              </th>
+              <th className="px-5 py-4 text-center font-semibold">
+                Aksi
+              </th>
             </tr>
           </thead>
 
@@ -64,12 +83,22 @@ export default function DeviceTable({
                 key={device.id}
                 className="transition hover:bg-gray-50"
               >
-                <td className="whitespace-nowrap px-5 py-4 font-medium text-emerald-700">
-                  {device.code}
+                <td className="whitespace-nowrap px-5 py-4 font-medium">
+                  <Link
+                    href={`/devices/${device.id}`}
+                    className="text-emerald-700 transition hover:text-emerald-900 hover:underline"
+                  >
+                    {device.code}
+                  </Link>
                 </td>
 
                 <td className="px-5 py-4 font-medium text-gray-900">
-                  {device.name}
+                  <Link
+                    href={`/devices/${device.id}`}
+                    className="transition hover:text-emerald-700"
+                  >
+                    {device.name}
+                  </Link>
                 </td>
 
                 <td className="whitespace-nowrap px-5 py-4 text-gray-600">
@@ -110,15 +139,36 @@ export default function DeviceTable({
                 </td>
 
                 <td className="px-5 py-4 text-center">
-                  <button
-                    type="button"
-                    onClick={() => onEdit(device)}
-                    title={`Edit ${device.name}`}
-                    aria-label={`Edit ${device.name}`}
-                    className="inline-flex items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700"
-                  >
-                    <Pencil size={17} />
-                  </button>
+                  <div className="flex items-center justify-center gap-1">
+                    <Link
+                      href={`/devices/${device.id}`}
+                      title={`Lihat detail ${device.name}`}
+                      aria-label={`Lihat detail ${device.name}`}
+                      className="inline-flex items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-blue-50 hover:text-blue-700"
+                    >
+                      <Eye size={17} />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => onEdit(device)}
+                      title={`Edit ${device.name}`}
+                      aria-label={`Edit ${device.name}`}
+                      className="inline-flex items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700"
+                    >
+                      <Pencil size={17} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onDelete(device)}
+                      title={`Hapus ${device.name}`}
+                      aria-label={`Hapus ${device.name}`}
+                      className="inline-flex items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-red-50 hover:text-red-600"
+                    >
+                      <Trash2 size={17} />
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
