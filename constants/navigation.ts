@@ -1,7 +1,9 @@
+
 import {
   LayoutDashboard,
   Building2,
   Server,
+  FileText,
   HardDrive,
   Cable,
   Network,
@@ -30,6 +32,11 @@ export const navigationItems: NavigationItem[] = [
     label: "Inventaris Perangkat",
     href: "/devices",
     icon: Server,
+  },
+  {
+    label: "Dokumentasi Infrastruktur",
+    href: "/documentations",
+    icon: FileText,
   },
   {
     label: "Dokumentasi Rak",

@@ -1,7 +1,7 @@
-
 import { Geist, Geist_Mono } from "next/font/google";
 import { BranchProvider } from "@/components/providers/BranchProvider";
 import { DeviceProvider } from "@/components/providers/DeviceProvider";
+import { DocumentationProvider } from "@/components/providers/DocumentationProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,7 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <BranchProvider>
           <DeviceProvider>
-            {children}
+            <DocumentationProvider>
+              {children}
+            </DocumentationProvider>
           </DeviceProvider>
         </BranchProvider>
       </body>
