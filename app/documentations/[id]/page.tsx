@@ -1,18 +1,26 @@
-interface DocumentationDetailPageProps {
-  params: Promise<{
-    id: string;
-  }>;
+
+import { Suspense } from "react";
+
+import DocumentationDetailContent from "./DocumentationDetailContent";
+
+function DocumentationDetailLoading() {
+  return (
+    <main className="flex min-h-[60vh] items-center justify-center">
+      <div className="text-center">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-emerald-100 border-t-emerald-700" />
+
+        <p className="mt-4 text-sm text-gray-500">
+          Memuat detail dokumentasi...
+        </p>
+      </div>
+    </main>
+  );
 }
 
-export default async function DocumentationDetailPage({
-  params,
-}: DocumentationDetailPageProps) {
-  const { id } = await params;
-
+export default function DocumentationDetailPage() {
   return (
-    <main>
-      <h1>Detail Dokumentasi</h1>
-      <p>ID Dokumentasi: {id}</p>
-    </main>
+    <Suspense fallback={<DocumentationDetailLoading />}>
+      <DocumentationDetailContent />
+    </Suspense>
   );
 }
